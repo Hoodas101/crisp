@@ -1,5 +1,7 @@
 # 清辞 Crisp (`v0.1.0`)
 
+简体中文 | [English](./README_EN.md)
+
 **先抓病灶、再最小改动、最后验事实——面向 Claude Code / Codex / AI Agent 的中英双语去 AI 味 Skill 与 L1 离线体检引擎。**
 
 大多数「去 AI 味」工具绕不开两个坑：
