@@ -1,0 +1,91 @@
+{
+  "skill": "crisp",
+  "version": "1.0.0",
+  "created_at": "2026-12-13",
+  "upstreams": [
+    {
+      "repo": "larashero3-dotcom/lieflat-less-ai-tone",
+      "role": "核心底座：中文90项统计指标、分模型指纹、A/B/C/H/X/F分级",
+      "watch": [
+        "SKILL.md",
+        "DETECT.md",
+        "scripts/detect.py"
+      ]
+    },
+    {
+      "repo": "Nanako0129/sepia",
+      "role": "核心架构：三遍法结构破模、6类文体规则、Persona接口与中位数校准",
+      "watch": [
+        "skills/sepia/SKILL.md",
+        "skills/sepia/references/languages/zh.md"
+      ]
+    },
+    {
+      "repo": "MrGeDiao/shuorenhua",
+      "role": "交互闭环：四标签修订清单、本地文件直改与按号撤销、写平实模式",
+      "watch": [
+        "skills/shuorenhua/SKILL.md",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "repo": "KKKKhazix/human-writing",
+      "role": "创作源头：材料清点门槛、每段新信息推进、check_prose.py误报豁免",
+      "watch": [
+        "human-writing/SKILL.md",
+        "human-writing/scripts/check_prose.py"
+      ]
+    },
+    {
+      "repo": "seyedehsanhadi/sloptrim",
+      "role": "L1工程壳：20格式抽取、0-100分位与保存时Hook守卫思路",
+      "watch": [
+        "SKILL.md",
+        "scripts/detect.py",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "repo": "Dodaios/ste80-humanizer",
+      "role": "技术与保真：STE80清晰写作法与 --compare 事实保真校验",
+      "watch": [
+        "SKILL.md",
+        "scripts/ste_check.py"
+      ]
+    },
+    {
+      "repo": "mizzlelover/cida",
+      "role": "表达哲学：十一条军规、平台前置契约与跨篇防同构",
+      "watch": [
+        "SKILL.md",
+        "AI_WRITING_TELLS_EVIDENCE.md",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "repo": "op7418/Humanizer-zh",
+      "role": "中文补充：F类中文病灶与确定度守恒边界",
+      "watch": [
+        "SKILL.md",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "repo": "blader/humanizer",
+      "role": "英文基准：26项Wikipedia模式与非正式文本保真",
+      "watch": [
+        "SKILL.md",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "repo": "alexgreensh/attention-span",
+      "role": "对话风格参考：ADHD友好极简输出风格（仅用于Agent对话，不混入文章改写）",
+      "watch": [
+        "output-styles/attention-kind.md",
+        "CHANGELOG.md"
+      ]
+    }
+  ],
+  "display_name": "清辞 Crisp"
+}
