@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="g2" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="420" rx="18" fill="url(#bg2)"/>
+  <rect width="1280" height="420" rx="18" fill="url(#g2)"/>
+
+  <text x="640" y="64" text-anchor="middle" fill="#2DD4BF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">THREE-LAYER ARCHITECTURE</text>
+  <text x="640" y="102" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif" font-size="30" font-weight="800">HOW CRISP WORKS · 清辞四步流水线</text>
+
+  <!-- Card 1 -->
+  <rect x="44" y="142" width="272" height="226" rx="14" fill="#131C2B" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="68" y="182" fill="#2DD4BF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14" font-weight="700">01 · L1 SCAN</text>
+  <text x="68" y="212" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif" font-size="20" font-weight="700">毫秒级离线体检</text>
+  <text x="68" y="246" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• 43ms avg · 0 Token · Offline</text>
+  <text x="68" y="272" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• EN / ZH / Mixed auto-routing</text>
+  <text x="68" y="298" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• .md / .txt / .docx / .pptx / .html</text>
+  <rect x="68" y="320" width="128" height="26" rx="13" fill="#0F292E"/>
+  <text x="132" y="337" text-anchor="middle" fill="#2DD4BF" font-family="ui-monospace,Menlo,monospace" font-size="12">de_ai_lint.py</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 322 255 L 352 255 M 345 248 L 353 255 L 345 262" fill="none" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 2 -->
+  <rect x="358" y="142" width="272" height="226" rx="14" fill="#131C2B" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="382" y="182" fill="#38BDF8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14" font-weight="700">02 · FINGERPRINT</text>
+  <text x="382" y="212" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif" font-size="20" font-weight="700">分诊与非正文保护</text>
+  <text x="382" y="246" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Claude vs GPT model triage</text>
+  <text x="382" y="272" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Mask code, URLs, 10:30, quotes</text>
+  <text x="382" y="298" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Tier-X rules vetoed (0 penalty)</text>
+  <rect x="382" y="320" width="152" height="26" rx="13" fill="#10253B"/>
+  <text x="458" y="337" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,Menlo,monospace" font-size="12">0 False Positives</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 636 255 L 666 255 M 659 248 L 667 255 L 659 262" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 3 -->
+  <rect x="672" y="142" width="272" height="226" rx="14" fill="#131C2B" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="696" y="182" fill="#F59E0B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14" font-weight="700">03 · MINIMAL EDIT</text>
+  <text x="696" y="212" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif" font-size="20" font-weight="700">结构破模与保留原声</text>
+  <text x="696" y="246" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Fix 3–5 high-leverage tells only</text>
+  <text x="696" y="272" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Break rigid templates &amp; hype</text>
+  <text x="696" y="298" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Optional persona voice baseline</text>
+  <rect x="696" y="320" width="146" height="26" rx="13" fill="#2B2110"/>
+  <text x="769" y="337" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace,Menlo,monospace" font-size="12">5 Focused Modes</text>
+
+  <!-- Arrow 3 -->
+  <path d="M 950 255 L 980 255 M 973 248 L 981 255 L 973 262" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 4 -->
+  <rect x="986" y="142" width="250" height="226" rx="14" fill="#131C2B" stroke="#4ADE80" stroke-opacity="0.45"/>
+  <text x="1010" y="182" fill="#4ADE80" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14" font-weight="700">04 · --COMPARE</text>
+  <text x="1010" y="212" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,sans-serif" font-size="20" font-weight="700">事实保真硬校验</text>
+  <text x="1010" y="246" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Catch altered / added numbers</text>
+  <text x="1010" y="272" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Catch dropped code &amp; URLs</text>
+  <text x="1010" y="298" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14">• Catch "might" → "definitely"</text>
+  <rect x="1010" y="320" width="142" height="26" rx="13" fill="#0F291E"/>
+  <text x="1081" y="337" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace,Menlo,monospace" font-size="12">fidelity_ok: true</text>
+</svg>
