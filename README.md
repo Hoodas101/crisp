@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>简体中文</strong> · <a href="./README_EN.md">English</a> · <code>v0.1.0</code> · <code>43ms 离线 L1</code> · <code>0 误杀保护</code> · <code>MIT</code>
+  <strong>简体中文</strong> · <a href="./README_EN.md">English</a> · <code>v0.2.0</code> · <code>单文件 L1 (0.3ms)</code> · <code>10 角色 0 误杀</code> · <code>MIT</code>
 </p>
 
 ---
@@ -29,17 +29,19 @@
 | :--- | :--- |
 | 在数字化浪潮席卷全球的今天，AI 写作工具的本质并不是简单的效率替代，而是对内容生产力范式的深层赋能。值得注意的是，技术本身是一把双刃剑。总而言之，唯有守住人的温度，方能行稳致远。 | AI 写作工具省下来的不只是码字时间，它也在改变内容生产流程。但用得越顺手，越容易产出千篇一律的套话——读者买单的，终究还是具体的事实和真实的判断。 |
 
-### 场景 2｜拦截大模型改稿时的「隐形幻觉」（`--compare` 实测）
+### 场景 2｜双向拦截大模型改稿时的「隐形幻觉」（`--compare` 实测）
 
-当模型把原文的 `可能下降 30%`、`错误率低于 0.2%` 偷偷改成 `确定下降 35%`、`错误率降为零` 时，`de_ai_lint.py --compare` 会立刻亮红灯拦截：
+当模型把原文的 `-3.2%`、`最多覆盖 60%` 或直接引语偷偷篡改时，`crisp.py --compare` 会立刻双向亮红灯拦截：
 
 ```json
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "fidelity_ok": false,
-  "dropped_numbers": ["0.2", "30"],
-  "added_numbers_check_hallucination": ["35"],
-  "reduced_hedges_check_certainty": { "可能": 1 }
+  "findings": [
+    { "side": "dropped", "type": "numbers", "value": "-3.2%" },
+    { "side": "added", "type": "numbers", "value": "3.2%" },
+    { "side": "weakened_hedge", "type": "certainty", "value": "最多" }
+  ]
 }
 ```
 
@@ -58,14 +60,15 @@
 
 ---
 
-## 五种实用模式
+## 六种实用模式
 
 | 模式 | 典型触发词 | 你会得到什么 |
 | :--- | :--- | :--- |
-| **`direct`（默认）** | `用清辞改自然` / `去AI味` | L1 体检 → 最小改动 → 复检，直接交付唯一可发成稿 |
-| **`audit`（只检不改）** | `只体检不改写` | 输出 A/B/C/F/X 分级问题清单与改法，一字不动原稿 |
-| **`revision`（可撤销修订）** | `出修订稿` / `彻底清理` | 输出四标签编号清单（`等义/猜的/删除/校对`），支持按编号撤销 |
-| **`plain`（去宣传腔）** | `写平实` / `别吹` | 删空口号与纯程度夸饰，保留真实数字、日期与可核查承诺 |
+| **`direct`（默认）** | `用清辞改自然` / `去AI味` | L1 体检 → 分文体最小改动 → 双向复检，直接交付唯一可发成稿 |
+| **`draft`（按笔记起草）** | `按笔记写` / `散记成稿` | 仅用给定事实成稿，缺项标 `[待补：具体项]`，绝不替人编经历 |
+| **`audit`（只检不改）** | `只体检不改写` | 输出带精准行号的 A/B/C/F/X 分级问题清单与改法，一字不动原稿 |
+| **`revision`（可撤销修订）** | `出修订稿` / `彻底清理` | `【猜的】` 置顶的四标签编号清单，支持 `只留稳妥的` / 按编号撤销 |
+| **`plain`（去宣传腔）** | `写平实` / `别吹` | 删空口号与纯程度夸饰，保留真实卖点数字与可核查承诺 |
 | **`ste80`（技术清晰）** | `技术文档` / `STE80` | 去 AI 痕迹 + 拆超长复句、转主动语态、步骤与说明分离 |
 
 ---
@@ -100,31 +103,35 @@ cd crisp
 bash install.sh
 ```
 
-安装脚本会自动将 3 个 L1 脚本装入 `~/.local/bin/`，并将 Skill 挂载到 `~/.claude/skills/crisp`（支持 `--target ~/.codex/skills/crisp` 指定其他 Agent 目录）。
+安装脚本会自动将统一单文件引擎 `crisp.py`（及旧命令向后兼容软链）装入 `~/.local/bin/`，并将 Skill 挂载到 `~/.claude/skills/crisp`（支持 `--target ~/.codex/skills/crisp` 指定其他 Agent 目录）。
 
 ```bash
-# 体检单篇文档（支持 .md / .txt / .docx / .pptx / .html 或 stdin）
-de_ai_lint.py draft.md
+# 按文体体检单篇文档（支持 general/academic/tech/social/fiction/news/copy）
+crisp.py --venue academic paper.md
 
-# 严格模式（风险阈值从 35 收紧到 25）
-de_ai_lint.py --strict draft.md
+# 严格模式 / 按规则筛选
+crisp.py --strict draft.md
+crisp.py --list-rules
 
-# 改稿后做事实与确定度保真硬校验
-de_ai_lint.py --compare original.md revised.md
+# 改稿后做双向事实、符号数、上限词、引语与确定度硬校验
+crisp.py --compare original.md revised.md
+
+# 一键追踪 10 大上游仓库更新
+crisp.py --sync
 ```
 
 <details>
-<summary><strong>可选：开启 Claude Code PostToolUse 零被动 Token 自动守卫</strong></summary>
+<summary><strong>可选：开启 Claude Code PostToolUse 零被动 Token 自动守卫（支持 Write / Edit / Bash）</strong></summary>
 
 在 `~/.claude/settings.json` 的 `hooks.PostToolUse` 中添加：
 
 ```json
 {
-  "matcher": "Write|Edit",
+  "matcher": "Write|Edit|Bash",
   "hooks": [
     {
       "type": "command",
-      "command": "python3 ~/.local/bin/de_ai_guard.py"
+      "command": "python3 ~/.local/bin/crisp.py --guard"
     }
   ]
 }

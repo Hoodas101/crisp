@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">简体中文</a> · <strong>English</strong> · <code>v0.1.0</code> · <code>43ms Offline L1</code> · <code>Zero False Positives</code> · <code>MIT</code>
+  <a href="./README.md">简体中文</a> · <strong>English</strong> · <code>v0.2.0</code> · <code>Single-File L1 (0.3ms)</code> · <code>10-Persona Verified</code> · <code>MIT</code>
 </p>
 
 ---
@@ -29,17 +29,19 @@ If you have tried de-AI writing tools before, you probably hit one of these two 
 | :--- | :--- |
 | In today's rapidly evolving digital landscape, leveraging generative AI is not just a tactical advantage—it is a pivotal paradigm shift. Let's delve into why this matters. Let that sink in. | Generative AI does more than speed up drafting; it changes how teams ship docs and posts. The real risk isn't adoption—it's publishing generic copy that readers tune out immediately. |
 
-### 2. Catching Silent LLM Hallucinations (`--compare`)
+### 2. Two-Sided Hallucination & Certainty Guard (`--compare`)
 
-When a rewrite quietly turns `"might drop 30%, error rate below 0.2%"` into `"definitely drops 35%, zero errors"`, `de_ai_lint.py --compare` flags it immediately:
+When a rewrite drops a minus sign (`-3.2%` → `3.2%`), drops a limit (`up to 60%` → `60%`), or alters a direct quote, `crisp.py --compare` catches both sides immediately:
 
 ```json
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "fidelity_ok": false,
-  "dropped_numbers": ["0.2", "30"],
-  "added_numbers_check_hallucination": ["35"],
-  "reduced_hedges_check_certainty": { "可能": 1 }
+  "findings": [
+    { "side": "dropped", "type": "numbers", "value": "-3.2%" },
+    { "side": "added", "type": "numbers", "value": "3.2%" },
+    { "side": "weakened_hedge", "type": "certainty", "value": "up to" }
+  ]
 }
 ```
 
@@ -58,14 +60,15 @@ When a rewrite quietly turns `"might drop 30%, error rate below 0.2%"` into `"de
 
 ---
 
-## Five Focused Modes
+## Six Focused Modes
 
 | Mode | Example Trigger | Output |
 | :--- | :--- | :--- |
-| **`direct` (Default)** | `"Run crisp on this draft"` | L1 scan → minimal edit → L1 re-check → one ready-to-publish draft |
-| **`audit`** | `"Use crisp to audit only"` | Tiered A/B/C/F/X report and suggestions without touching your text |
-| **`revision`** | `"Use crisp in revision mode"` | Numbered 4-tag changelog (`exact / guessed / deleted / proofread`) with byte-exact undo |
-| **`plain`** | `"Use crisp plain mode"` | Strips launch/PR hype while preserving verifiable numbers, dates, and claims |
+| **`direct` (Default)** | `"Run crisp on this draft"` | L1 scan → venue-aware minimal edit → two-sided `--compare` → one final draft |
+| **`draft`** | `"Draft from these notes"` | Fact-grounded drafting from raw notes; marks missing info `[TBD]` without inventing |
+| **`audit`** | `"Use crisp to audit only"` | Line-numbered A/B/C/F/X report without touching your text |
+| **`revision`** | `"Use crisp in revision mode"` | 4-tag changelog (`guessed` sorted first) with selective byte-exact undo |
+| **`plain`** | `"Use crisp plain mode"` | Strips launch/PR hype while preserving verifiable numbers and claims |
 | **`ste80`** | `"Use crisp ste80 mode"` | De-AI pass + technical clarity (active voice, split >35-word sentences, clear steps) |
 
 ---
@@ -100,31 +103,35 @@ cd crisp
 bash install.sh
 ```
 
-`install.sh` installs the 3 L1 scripts into `~/.local/bin/` and mounts the Skill to `~/.claude/skills/crisp` (use `--target <dir>` for Codex or other agents).
+`install.sh` installs the unified `crisp.py` engine (plus backward-compatible symlinks) into `~/.local/bin/` and mounts the Skill to `~/.claude/skills/crisp` (use `--target <dir>` for Codex or other agents).
 
 ```bash
-# Scan any file (.md, .txt, .docx, .pptx, .html) or stdin
-de_ai_lint.py draft.md
+# Scan any file with venue awareness (general/academic/tech/social/fiction/news/copy)
+crisp.py --venue academic paper.md
 
-# Strict mode (lowers risk threshold from 35 to 25)
-de_ai_lint.py --strict draft.md
+# Strict mode / list rules
+crisp.py --strict draft.md
+crisp.py --list-rules
 
-# Verify fact & certainty fidelity after rewriting
-de_ai_lint.py --compare original.md revised.md
+# Two-sided fact, quote, code, URL, and certainty check
+crisp.py --compare original.md revised.md
+
+# Check all 10 upstream repositories for updates
+crisp.py --sync
 ```
 
 <details>
-<summary><strong>Optional: Enable Claude Code Zero-Passive-Token PostToolUse Guard</strong></summary>
+<summary><strong>Optional: Enable Claude Code Zero-Passive-Token PostToolUse Guard (Write / Edit / Bash)</strong></summary>
 
 Add to `hooks.PostToolUse` in `~/.claude/settings.json`:
 
 ```json
 {
-  "matcher": "Write|Edit",
+  "matcher": "Write|Edit|Bash",
   "hooks": [
     {
       "type": "command",
-      "command": "python3 ~/.local/bin/de_ai_guard.py"
+      "command": "python3 ~/.local/bin/crisp.py --guard"
     }
   ]
 }
