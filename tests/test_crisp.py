@@ -1,12 +1,27 @@
 #!/usr/bin/env python3
-"""Crisp v0.2.0 10-Persona + Adversarial --compare Regression Suite."""
-import os, sys, unittest
+"""Crisp v0.3.0 Regression Suite: 11 Personas, 25-Domain Rules, Structure Guard, Perturbation & Version Consistency."""
+import json, os, re, sys, unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import crisp
 
 
-class TestCrisp10Personas(unittest.TestCase):
+class TestCrispSuite(unittest.TestCase):
+    def test_version_consistency(self):
+        ver = crisp.VERSION
+        with open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8") as f:
+            skill_md = f.read()
+        self.assertIn(f'version: "{ver}"', skill_md)
+        self.assertIn(f"v{ver}", skill_md)
+        for doc in ("README.md", "README_EN.md"):
+            with open(os.path.join(ROOT, doc), encoding="utf-8") as f:
+                txt = f.read()
+            self.assertIn(f"`v{ver}`", txt, f"{doc} missing `v{ver}`")
+        with open(os.path.join(ROOT, "references", "upstream-sources.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+        self.assertEqual(meta["version"], ver)
+
     def test_p01_everyday_short_informal(self):
         r = crisp.analyze("今天加班到10:30才回家，顺便说一句，换句话说就是明天不想早起了，哈哈。")
         self.assertLessEqual(r["ai_risk_score"], 15)
@@ -54,20 +69,73 @@ class TestCrisp10Personas(unittest.TestCase):
         self.assertGreaterEqual(r["ai_risk_score"], 50)
         self.assertTrue(all("line" in h for h in r["tier_A_hits"] + r["tier_B_hits"]))
 
-    def test_inline_disable(self):
-        r = crisp.analyze("<!-- crisp-disable-next-line -->\n在当今数字化时代，总而言之这是一把双刃剑。\n正文非常干净。")
+    def test_single_normal_zh_structures_not_penalized(self):
+        text = "问题不在于工具不够多，而在于团队没有统一规范。当数据量超过 1 万条时，查询速度会明显变慢。对于新入职的同事来说，先把目录跑通最省时间。"
+        r = crisp.analyze(text)
         self.assertEqual(r["ai_risk_score"], 0)
+        self.assertEqual(r["band"], "clean")
+        self.assertIn("零改动", r["edit_advice"])
+
+    def test_repeated_zh_b_templates_caught(self):
+        text = "问题不在于速度，而在于方向。这并非偶然，而是必然结果。当用户打开页面时，当系统开始加载时，延迟就会暴露。"
+        r = crisp.analyze(text)
+        b_ids = [h["id"] for h in r["tier_B_hits"]]
+        self.assertIn("zh-contrast", b_ids)
+        self.assertIn("zh-when", b_ids)
+        self.assertGreaterEqual(r["ai_risk_score"], 35)
+
+    def test_p11_speech_rhetoric_exempt_and_slop_caught(self):
+        clean_speech = "当照相机出现时，人人成了画家；当智能手机出现时，人人成了摄影师。企业AI化不是给我上，而是跟我上。不是增加功能，而是更换底层机制。让我们一起迎接2027年。"
+        self.assertEqual(crisp.analyze(clean_speech, venue="speech")["ai_risk_score"], 0)
+        slop_speech = "在数字化浪潮席卷全球的今天，值得注意的是，这是一把双刃剑，总而言之要深度赋能高质量发展。"
+        self.assertGreaterEqual(crisp.analyze(slop_speech, venue="speech")["ai_risk_score"], 60)
+
+    def test_v030_domain_and_en_rules(self):
+        zh_slop = (
+            "在历史的长河中，这既是机遇也是挑战，未来可期。"
+            "开启AI新纪元，学会爱自己，堪称视觉盛宴，汗水浇灌荣耀，治愈系满满的幸福感。"
+            "应当承担社会责任，家人们谁懂啊，绝绝子。"
+        )
+        r_zh = crisp.analyze(zh_slop)
+        zh_ids = {h["id"] for h in r_zh["tier_A_hits"] + r_zh["tier_B_hits"]}
+        for expected in ("zh-hist-cliche", "zh-bothsides", "zh-future", "zh-biz-cliche", "zh-psy-cliche", "zh-review-cliche", "zh-sport-cliche", "zh-lifestyle", "zh-moralize", "zh-fakehuman"):
+            self.assertIn(expected, zh_ids)
+        # zh-longmod must not cross an earlier 的
+        clean_latepost = "理想面对市场竞争的态度已经从去年年中的实战增长碾压，调整为今年更务实的单店盈利。"
+        self.assertEqual(crisp.analyze(clean_latepost)["ai_risk_score"], 0)
+        en_slop = "It's important to note that this plays a crucial role in seamless integration."
+        r_en = crisp.analyze(en_slop)
+        en_ids = {h["id"] for h in r_en["tier_A_hits"] + r_en["tier_B_hits"]}
+        self.assertTrue({"en-throat", "en-role", "en-seamless"}.issubset(en_ids))
+
+    def test_selective_inline_disable_and_unknown_rule(self):
+        text = "<!-- crisp-disable-next-line zh-hype -->\n这是一次史诗级升级，我们要全面赋能团队。\n正文正常。"
+        r = crisp.analyze(text)
+        b_ids = [h["id"] for h in r["tier_B_hits"]]
+        self.assertNotIn("zh-hype", b_ids)
+        self.assertIn("zh-jargon", b_ids)
+        r_warn = crisp.analyze("<!-- crisp-disable-next-line zh-not-a-real-rule -->\n正文干净。")
+        self.assertEqual(len(r_warn.get("directive_warnings", [])), 1)
+
+    def test_single_char_perturbation_invariance(self):
+        base = "服务员把一只杉木桶砸在桌上，米饭里下一坨熟猪油和一勺酱油，一拌香气就涌上来。"
+        base_score = crisp.analyze(base)["ai_risk_score"]
+        for ch in ("\u200b", "\u00a0", "\u2019", "\ufeff"):
+            perturbed = base[:10] + ch + base[10:]
+            self.assertLessEqual(abs(crisp.analyze(perturbed)["ai_risk_score"] - base_score), 5)
 
     def test_heavy_zh_ai_regression(self):
         r = crisp.analyze("在数字化浪潮席卷全球的今天，AI写作的本质并不是简单的效率替代，而是对内容生产力范式的深层赋能。值得注意的是，技术本身是一把双刃剑。总而言之，唯有守住人的温度，方能行稳致远。")
         self.assertGreaterEqual(r["ai_risk_score"], 80)
 
-    def test_adversarial_compare(self):
+    def test_adversarial_compare_and_structure_guard(self):
         cases = [
             ("营收下降 -3.2%，最多覆盖 60% 的门店。", "营收变化 3.2%，覆盖 60% 的门店。"),
             ("负责人说：「这件事谁拍板？」", "负责人说：「这件事到底谁拍板？」"),
             ("该问题被认为可能与内存泄漏有关，原因尚未确认。", "该问题导致内存泄漏，原因已经明确。"),
             ("The script reads legacy_orders and writes to https://a.com.", "The script reads old_orders and writes to https://a.com and https://evil.com."),
+            ("## 一、账本 {#ledger}\n\n| 项 | 数 |\n|---|---|\n| A | 1 |\n| B | 2 |", "## 一、账本\n\n| 项 | 数 |\n|---|---|\n| A | 1 |"),
+            ("~~~python\nprint(1)\n~~~\n见[文档](https://a.com/doc)", "~~~python\nprint(2)\n~~~\n见[文档](https://a.com/other)"),
         ]
         for orig, new in cases:
             c = crisp.compare_fidelity(orig, new)

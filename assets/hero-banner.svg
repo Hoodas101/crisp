@@ -23,28 +23,28 @@
 
   <!-- Left Typography -->
   <rect x="76" y="88" width="150" height="32" rx="16" fill="#132A2E" stroke="#2DD4BF" stroke-opacity="0.45"/>
-  <text x="151" y="109" text-anchor="middle" fill="#2DD4BF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">RELEASE v0.1.0</text>
+  <text x="151" y="109" text-anchor="middle" fill="#2DD4BF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">RELEASE v0.2.0</text>
 
   <text x="76" y="212" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Helvetica,Arial,sans-serif" font-size="78" font-weight="800" letter-spacing="-1.5">CRISP · 清辞</text>
   <text x="76" y="264" fill="#94A3B8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Helvetica,Arial,sans-serif" font-size="24" font-weight="400">Pinpoint tells. Minimal edits. Verify every fact.</text>
-  <text x="76" y="302" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Helvetica,Arial,sans-serif" font-size="20" font-weight="400">中英双语去 AI 味 Skill 与 43ms 离线 L1 体检 / 事实保真引擎</text>
+  <text x="76" y="302" fill="#CBD5E1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Helvetica,Arial,sans-serif" font-size="20" font-weight="400">中英双语去 AI 味 Skill · 317 行 0.3ms 离线体检与双向事实保真引擎</text>
 
   <!-- Feature Pills -->
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600">
     <rect x="76" y="352" width="166" height="38" rx="19" fill="#162032" stroke="#2DD4BF" stroke-opacity="0.5"/>
     <circle cx="98" cy="371" r="4" fill="#2DD4BF"/>
-    <text x="112" y="376" fill="#E2E8F0">43ms Offline L1</text>
+    <text x="112" y="376" fill="#E2E8F0">0.3ms Offline L1</text>
 
     <rect x="256" y="352" width="188" height="38" rx="19" fill="#162032" stroke="#38BDF8" stroke-opacity="0.5"/>
     <circle cx="278" cy="371" r="4" fill="#38BDF8"/>
-    <text x="292" y="376" fill="#E2E8F0">Zero False Positives</text>
+    <text x="292" y="376" fill="#E2E8F0">10-Persona Verified</text>
 
     <rect x="458" y="352" width="186" height="38" rx="19" fill="#162032" stroke="#F59E0B" stroke-opacity="0.5"/>
     <circle cx="480" cy="371" r="4" fill="#F59E0B"/>
-    <text x="494" y="376" fill="#E2E8F0">Fact-Fidelity Guard</text>
+    <text x="494" y="376" fill="#E2E8F0">Two-Sided Guard</text>
   </g>
 
-  <text x="76" y="454" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15">$ de_ai_lint.py --compare original.md revised.md  →  fidelity_ok: true (43ms)</text>
+  <text x="76" y="454" fill="#64748B" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15">$ crisp.py --compare original.md revised.md  →  fidelity_ok: true (0.3ms)</text>
 
   <!-- Right Editorial Prism Graphic -->
   <!-- Noisy AI Clutter Left of Prism -->
